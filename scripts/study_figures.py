@@ -158,7 +158,8 @@ def fig2_homogeneity():
     ax.set_ylabel("Annual precipitation anomaly (%)\n(relative to 2000–2019 mean)")
     ax.set_xlabel("Year")
     ax.legend(fontsize=7, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=3)
-    ax.set_ylim(-50, 60)
+    # The upper limit leaves room for the largest anomaly (ERA5-Land, 1964).
+    ax.set_ylim(-50, 70)
     panel(ax, "a")
 
     ax = axes[1]
@@ -174,6 +175,7 @@ def fig2_homogeneity():
     ax.set_ylabel("Precipitation trend 2000–2019\n(mm per decade)")
     ax.set_ylim(-70, 70)
     ax.grid(axis="x", visible=False)
+    ax.set_axisbelow(True)
     panel(ax, "b")
     fig.tight_layout()
     fig.savefig(OUT / "Fig3_data_homogeneity.png")

@@ -14,7 +14,7 @@ are not redistributed here.
 | `data/hydromlyr` | HydroMLYR catchment boundaries, attributes, meteorology and streamflow (TPDC) |
 | `data/gleam/SMrz` | GLEAM v4.3a monthly root-zone soil moisture |
 | `data/grun` | G-RUN ENSEMBLE, `G-RUN_ENSEMBLE_MMM.nc` |
-| `data/era5land/monthly` | ERA5-Land monthly fields (precipitation comparison only) |
+| `data/era5land/monthly` | ERA5-Land monthly fields, including snow depth water equivalent (precipitation and snow comparisons only) |
 | `data/cpc` | CPC global unified gauge precipitation (homogeneity check) |
 
 ## Environment
@@ -45,6 +45,7 @@ or `python scripts/run_all.py`. `-From N` resumes at step N. A full run takes ab
 | Pressures and responses | mechanism_analysis.py, mechanism_robustness.py, mechanism_undammed.py | mechanism_*.csv, response_*.csv |
 | Trend removal | counterfactual.py (also with --snow-shift=-1 and 1) | counterfactual_*.csv |
 | Trend checks and PET drivers | demand_checks.py, pet_drivers.py | demand_share_*.csv, pet_*.csv |
+| Reviewer checks | revision_checks.py, revision_forcing.py, revision_snow_lowflow.py | revision_*.csv (calibration, prospective check, station forcing, PET interventions, elevation split, snow and gauged drought months) |
 | Figures | study_figures.py, make_mechanism_figures.py | paper/figures |
 | Checks | check_mechanisms.py | consistency report |
 

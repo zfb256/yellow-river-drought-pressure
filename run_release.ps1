@@ -9,6 +9,7 @@ $steps = @(
   @('drought_indices_v2.py'), @('validation.py'), @('nested_basins.py'), @('mechanism_analysis.py'),
   @('mechanism_robustness.py'), @('mechanism_undammed.py'), @('counterfactual.py'),
   @('counterfactual.py', '--snow-shift=-1'), @('counterfactual.py', '--snow-shift=1'), @('demand_checks.py'), @('pet_drivers.py'),
+  @('revision_checks.py'), @('revision_forcing.py'), @('revision_snow_lowflow.py'),
   @('study_figures.py'), @('make_mechanism_figures.py'), @('check_mechanisms.py'))
 foreach ($s in $steps[$From..($steps.Length - 1)]) {
   $log = "logs/" + (($s -join '_') -replace '\.py', '') + ".log"
