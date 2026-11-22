@@ -5,17 +5,20 @@ Yellow River Basin". Running it from the raw data reproduces the result tables i
 
 ## Data
 
-Download these datasets and place them under `data/` with the folder names below. The data
-are not redistributed here.
+Download these datasets and place them under `data/` with the folder and file names below. The
+data are not redistributed here. Regional subsets cover 32-42 N, 95-120 E.
 
-| Folder | Dataset |
-|---|---|
-| `data/cmfd/raw` | CMFD v2.0 monthly 0.1 degree forcing, 1951-2024 (TPDC) |
-| `data/hydromlyr` | HydroMLYR catchment boundaries, attributes, meteorology and streamflow (TPDC) |
-| `data/gleam/SMrz` | GLEAM v4.3a monthly root-zone soil moisture |
-| `data/grun` | G-RUN ENSEMBLE, `G-RUN_ENSEMBLE_MMM.nc` |
-| `data/era5land/monthly` | ERA5-Land monthly fields, including snow depth water equivalent (precipitation and snow comparisons only) |
-| `data/cpc` | CPC global unified gauge precipitation (homogeneity check) |
+| Folder | Files | Dataset |
+|---|---|---|
+| `data/cmfd/raw` | `{prec,temp,shum,pres,srad,lrad,wind}_CMFD_V0200_B-01_01mo_010deg_195101-202412.nc` | CMFD v2.0 monthly 0.1 degree forcing, 1951-2024 (TPDC) |
+| `data/hydromlyr` | `0_basin_boundary/*.shp`, `1_data/<basin>/`, `natural_basins.txt` | HydroMLYR catchment boundaries, meteorology, streamflow and the GRanD-based list of 54 catchments without dams, all as distributed (TPDC) |
+| `data/gleam/SMrz` | `SMrz_<year>_yrb.nc`, 1980-2024 | GLEAM v4.3a monthly root-zone soil moisture, regional subset of `SMrz_<year>_GLEAM_v4.3a_MO.nc` |
+| `data/grun` | `G-RUN_ENSEMBLE_MMM.nc` | G-RUN ENSEMBLE |
+| `data/era5land/monthly` | `era5land_monthly_<year>.nc`, 1950-2025 | ERA5-Land monthly means: total precipitation, 2 m temperature and dewpoint, total and potential evaporation, runoff (total, surface, subsurface), soil water layers 1-3, snow depth water equivalent, surface net solar radiation, 10 m wind components |
+| `data/era5land/monthly_extra` | `era5land_monthly_<year>.nc`, 1950-2025 | ERA5-Land surface net thermal radiation (`str`) |
+| `data/cpc/monthly` | `cpc_precip_<year>.nc`, 1979-2025 | CPC Global Unified gauge precipitation, monthly totals of the daily fields (homogeneity check) |
+
+ERA5-Land and CPC are used only for evaluation and data checks, not to drive the analysis.
 
 ## Environment
 
