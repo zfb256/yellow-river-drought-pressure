@@ -320,7 +320,10 @@ def figures(f, margins):
     axes[1].axvline(0, color=PALETTE["ink2"], lw=.5)
     axes[1].set(xlabel="Mean PET excess (mm/month)", ylabel="Mean precipitation deficit (mm/month)")
     axes[1].set_title("(b)", loc="left", fontweight="bold")
-    axes[1].legend(markerscale=4, fontsize=7, title="Onset season", title_fontsize=7)
+    leg = axes[1].legend(markerscale=4, fontsize=7, title="Onset season", title_fontsize=7)
+    # Opaque legend markers so the season colors are readable.
+    for h in leg.legend_handles:
+        h.set_alpha(1)
     fig.tight_layout()
     fig.savefig(OUT / "Fig4_continuous_pressures.png")
     plt.close(fig)

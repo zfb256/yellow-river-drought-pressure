@@ -1,4 +1,4 @@
-"""Regenerate Figs. 3-5 from saved outputs without refitting the models; Figs. 1-2 come from study_figures.py."""
+"""Regenerate Figs. 4-6 from saved outputs without refitting the models; Figs. 1-3 come from study_figures.py."""
 import pandas as pd
 from mechanism_analysis import PROC, figures
 from counterfactual import plot
