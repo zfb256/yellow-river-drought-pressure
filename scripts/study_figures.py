@@ -62,9 +62,9 @@ def add_scale_and_north(ax):
 
 
 def fig2_framework():
-    """Schematic of the three analysis steps."""
+    """Schematic of the three analysis steps and of the event windows used in step 2."""
     from matplotlib.patches import FancyBboxPatch
-    fig, ax = plt.subplots(figsize=(7.0, 2.3))
+    fig, (ax, tl) = plt.subplots(2, 1, figsize=(7.0, 3.9), gridspec_kw={"height_ratios": [2.3, 1.6], "hspace": 0.05})
     ax.set_xlim(0, 100)
     ax.set_ylim(2, 40)
     ax.axis("off")
@@ -84,6 +84,29 @@ def fig2_framework():
                 bbox={**box, "facecolor": "white", "edgecolor": colour})
     ax.annotate("", xy=(36.8, 22), xytext=(31.2, 22), arrowprops=arrow)
     ax.text(34, 23.6, "events", ha="center", va="bottom", fontsize=6.5, color=INK2)
+
+    # Event windows in months relative to meteorological onset s and termination e (here e = s + 4).
+    s, e = 0, 4
+    rows = [("Main design", [(s - 5, s - 3, "Antecedent soil", INK2), (s - 2, e, "Exposure", COL["cold_deficit"]),
+                             (s, e + 3, "New target onset", COL["warm_compound"])]),
+            ("Prospective check (x)", [(s - 5, s - 3, "Antecedent soil", INK2), (s - 2, s, "Onset window", COL["cold_deficit"]),
+                                       (s + 1, s + 6, "New target onset", COL["warm_compound"])])]
+    tl.set_xlim(-7.6, 11.8)
+    tl.set_ylim(-0.2, 5.0)
+    tl.axis("off")
+    for k, (label, bars) in enumerate(rows):
+        y0 = 3.5 - 1.95 * k
+        tl.text(-5.5, y0 + 0.75, label, ha="left", va="center", fontsize=7, fontweight="bold", color=INK)
+        for j, (a, b, name, colour) in enumerate(bars):
+            y = y0 - 0.32 * j + 0.32
+            tl.add_patch(plt.Rectangle((a, y - 0.12), b - a, 0.24, facecolor=colour, edgecolor="none", alpha=0.85))
+            tl.text(b + 0.25, y, name, ha="left", va="center", fontsize=6.5, color=INK)
+    for m, name in ((s - 5, "s−5"), (s - 2, "s−2"), (s, "s"), (e, "e"), (e + 3, "e+3"), (s + 6, "s+6")):
+        tl.plot([m, m], [-0.05, 0.1], color=INK2, lw=0.6)
+        tl.text(m, -0.15, name, ha="center", va="top", fontsize=6.5, color=INK2)
+    tl.plot([-5.6, 9.0], [0.02, 0.02], color=INK2, lw=0.6)
+    tl.axvspan(s, e, ymin=0.05, ymax=0.98, color="#f2f1ed", zorder=-1)
+    tl.text((s + e) / 2, 4.95, "meteorological drought", ha="center", va="top", fontsize=6.5, color=INK2)
     fig.savefig(OUT / "Fig1_framework.png")
     plt.close(fig)
 

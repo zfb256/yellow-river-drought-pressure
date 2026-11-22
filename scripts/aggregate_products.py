@@ -56,5 +56,6 @@ def cmfd():
 
 if __name__ == "__main__":
     df, out = {"gleam": gleam, "cmfd": cmfd}[sys.argv[1]]()
+    out.parent.mkdir(parents=True, exist_ok=True)
     df.sort_values(["basin", "date"]).to_csv(out, index=False, float_format="%.6g")
     print(f"wrote {out}: {len(df)} rows, {df.basin.nunique()} basins, {df.date.min():%Y-%m} to {df.date.max():%Y-%m}")

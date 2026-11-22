@@ -63,7 +63,7 @@ def main():
 
         qo = observed_flow(bid)
         jq = pd.concat([qo.rename("o"), month_anom(g.q).rename("abcd"), month_anom(g.q_grun).rename("grun")],
-                       axis=1).loc["2010":"2019"].dropna()
+                       axis=1).loc["2011":"2019"].dropna()
         rq.append({c: jq.o.corr(jq[c], method="spearman") for c in ("abcd", "grun")})
 
     print("1. Precipitation vs station-based series, 2000-2019 (basin medians)")
@@ -78,7 +78,7 @@ def main():
 
     kge = pd.read_csv(PROC / "abcd_params.csv").kge_cal
     print(f"\n2. ABCD calibration KGE (1961-2010): median {kge.median():.2f}, min {kge.min():.2f}")
-    print("\n3. Runoff anomalies vs observed, 2010-2019 (Spearman, basin median):",
+    print("\n3. Runoff anomalies vs observed, 2011-2019 (Spearman, basin median):",
           pd.DataFrame(rq).median().round(2).to_dict())
     print("\n4. Soil-moisture anomalies vs 6-month station precipitation, 2000-2019 (basin median):",
           pd.DataFrame(sm).median().round(2).to_dict())

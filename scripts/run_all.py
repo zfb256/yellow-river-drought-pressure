@@ -12,6 +12,7 @@ STAGES = [
     ("validation", ["validation.py", "nested_basins.py"]),
     ("mechanisms", ["mechanism_analysis.py", "mechanism_robustness.py", "mechanism_undammed.py", "counterfactual.py",
                     "counterfactual.py --snow-shift=-1", "counterfactual.py --snow-shift=1", "demand_checks.py", "pet_drivers.py"]),
+    ("revision", ["revision_checks.py", "revision_forcing.py", "revision_snow_lowflow.py"]),
     ("figures", ["study_figures.py", "make_mechanism_figures.py"]),
     ("checks", ["check_mechanisms.py"]),
 ]
