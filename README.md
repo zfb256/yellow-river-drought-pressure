@@ -37,7 +37,7 @@ Other package versions should give closely matching but not necessarily identica
 .\run_release.ps1 -Python .venv\Scripts\python.exe
 ```
 
-or `python scripts/run_all.py`. `-From N` resumes at step N. A full run takes about 45 minutes on a laptop CPU.
+or `python scripts/run_all.py`. To resume, use `-From N` (step number) with `run_release.ps1` or `--from STAGE` (stage name, e.g. `revision`) with `run_all.py`. A full run takes about 45 minutes on a laptop CPU.
 
 | Step | Script | Output |
 |---|---|---|
